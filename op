@@ -1,0 +1,38 @@
+def final_bueno():
+    estado["actual"] = "final_bueno"
+    texto.value = "✔ ¡Excelte! separte correctamente."
+    pege.bgcolor = ✔ corregido
+    btn_si.visible = False 
+    btn_no.visible = False
+    pege.update()
+def final_medio():
+    estado["actual"] = "final_medio"
+    texto.value = "🟡 casi... te falto ordenar.¡intentalo otra vez!"
+    pege.bgcolor = ft.colors.AMBER_50 #✔coregido
+    btn_si.visible = False
+    btn_no.visible = False
+    pege.update()
+def final_malo():
+    estado["actual"] = "❌ no participaste.El robot se quedo solo... "
+    pege.bcolor = ft.colors.RED_50 #✔corregido
+    btn_si.visible = false 
+    btg_no.visible = false 
+    pege.update()
+def on_si(e):
+    if estado["actual"] == "incio":
+        a_pregunta2_si()
+    elif estado["actual"] == "p2_si":
+        final_bueno()
+    #agrega mas elif para crear tu historia
+def on_no(e):
+    if estado["acual"] == "inicio":
+        final_malo()
+    elif estado["actual"] == "p2_si":
+        #agrega mas elif para crear tu historia
+def on_reset(e):
+    mostrar_inicio()
+
+btn_si.on_click = on_si
+btn_no.on_click = on_no
+
+
